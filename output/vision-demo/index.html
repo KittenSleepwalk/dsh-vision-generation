@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dsh-vision-generation v0.4.0 全链路实测报告</title>
+<style>
+  :root{
+    --ink:#0f172a; --sub:#475569; --faint:#64748b; --line:#e2e8f0;
+    --bg:#f1f5f9; --card:#ffffff; --blue:#2563eb; --violet:#7c3aed; --green:#059669; --amber:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",-apple-system,"Segoe UI",sans-serif;line-height:1.65;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 60px}
+  header{background:linear-gradient(135deg,#0b1220 0%,#1e3a8a 58%,#4c1d95 100%);color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.35),transparent 70%)}
+  header .inner{max-width:1140px;margin:0 auto;position:relative;z-index:1}
+  .badge{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;letter-spacing:.06em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:32px;line-height:1.25;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+  header p{margin:0;color:#cbd5e1;font-size:14.5px;max-width:860px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{font-size:12.5px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2e8f0}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+  .kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;backdrop-filter:blur(4px)}
+  .kpi b{display:block;font-size:23px;font-weight:800;letter-spacing:-.02em}
+  .kpi span{font-size:12.5px;color:#cbd5e1}
+  section{margin-top:34px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .sec-num{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+  h2{font-size:21px;margin:0;font-weight:800;letter-spacing:-.01em}
+  .sec-sub{margin-left:auto;font-size:12.5px;color:var(--faint)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 28px -18px rgba(15,23,42,.18)}
+  .grid-2{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+  .grid-2.eq{grid-template-columns:1fr 1fr}
+  figure{margin:0}
+  figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+  figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;display:flex;gap:8px;align-items:center}
+  .pill{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#e0e7ff;color:#3730a3}
+  .pill.green{background:#d1fae5;color:#065f46}
+  .pill.amber{background:#fef3c7;color:#92400e}
+  .pill.gray{background:#e2e8f0;color:#334155}
+  .label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin:0 0 6px}
+  .prompt{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;font-family:Consolas,"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:12.8px;line-height:1.7;white-space:pre-wrap;word-break:break-word;margin:0;max-height:330px;overflow:auto}
+  .brief{background:#eff6ff;border-left:4px solid var(--blue);border-radius:10px;padding:12px 14px;font-size:14px;margin:0;color:#1e3a8a}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.05em;color:var(--faint);font-weight:700;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  td:first-child{color:var(--faint);white-space:nowrap}
+  code{font-family:Consolas,"JetBrains Mono",monospace;font-size:12.5px;background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  .mono{font-family:Consolas,"JetBrains Mono",monospace;font-size:12.3px;word-break:break-all}
+  video{display:block;width:100%;border-radius:12px;background:#000;border:1px solid var(--line)}
+  .video-wrap{max-width:880px;margin:0 auto}
+  .artifact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .artifact{display:block;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 13px;text-decoration:none;color:var(--ink);transition:.15s}
+  .artifact:hover{border-color:#93c5fd;background:#eff6ff;transform:translateY(-1px)}
+  .artifact b{display:block;font-size:13px;margin-bottom:3px}
+  .artifact span{display:block;font-size:11.8px;color:var(--faint);line-height:1.45;word-break:break-all}
+  .artifact .ext{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:#3730a3;background:#e0e7ff;padding:1px 7px;border-radius:5px}
+  .flow{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:10px}
+  .flow img{display:block;width:100%;height:auto;border-radius:10px}
+  .note{font-size:12.8px;color:var(--sub);margin:10px 0 0}
+  .callout{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:10px;padding:12px 14px;font-size:13.3px;color:#78350f}
+  .callout b{color:#92400e}
+  .stack{display:flex;flex-direction:column;gap:14px}
+  .checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13.5px}
+  .checklist li{display:flex;gap:8px}
+  .checklist li::before{content:"✓";color:#059669;font-weight:800}
+  footer{margin-top:40px;color:var(--faint);font-size:12.5px;text-align:center;line-height:1.9}
+  a{color:var(--blue)}
+  .kbd{font-family:Consolas,monospace;font-size:12.3px;background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid-2,.grid-2.eq{grid-template-columns:1fr}
+    .artifact-grid{grid-template-columns:repeat(2,1fr)}
+    .checklist{grid-template-columns:1fr}
+    h1{font-size:25px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="badge">● DSH VISION GENERATION v0.4.0 · 真实出片实测报告</div>
+    <h1>文生图 · 图生图 · 文生视频 · 图生视频<br>全链路实测</h1>
+    <p>Z-Image Turbo INT8 负责图像（文生图 / 图生图），MiniMax H3 FL2VA INT8 + 4 步 Turbo LoRA 负责视频（文生视频 / 图生视频）。全部经插件内置 <code style="background:rgba(255,255,255,.15);color:#e0e7ff;border-color:rgba(255,255,255,.25)">generate_image</code> / <code style="background:rgba(255,255,255,.15);color:#e0e7ff;border-color:rgba(255,255,255,.25)">generate_video</code> 工具真实调用本机 ComfyUI 0.48.0 产出。</p>
+    <div class="chips">
+      <span class="chip">GPU · RTX 4070 Ti SUPER 16 GB</span>
+      <span class="chip">ComfyUI 0.48.0</span>
+      <span class="chip">Python 3.13 · torch 2.12</span>
+      <span class="chip">测试日期 2026-12-23</span>
+      <span class="chip">插件测试 9 / 9 通过</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>4 / 4</b><span>能力端到端通过</span></div>
+      <div class="kpi"><b>5.17 s</b><span>H3 成片时长（124 帧 @24fps）</span></div>
+      <div class="kpi"><b>56.1 s</b><span>文生视频端到端耗时</span></div>
+      <div class="kpi"><b>52.1 s</b><span>图生视频端到端耗时</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 1 文生图 ============ -->
+  <section id="t2i">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>文生图（Text → Image）</h2>
+      <span class="sec-sub">最终选中的图 + 对应提示词</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <figure>
+          <img src="images/t2i-final.png" alt="文生图最终结果：窗台上的橘猫">
+          <figcaption><span class="pill green">最终选中</span> images/t2i-final.png · 1024 × 1024 · 10.0 s</figcaption>
+        </figure>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <p class="label">对应提示词</p>
+          <div class="brief">一只趴在窗台上的橘猫，午后阳光，胶片摄影</div>
+          <p class="note">构图：橘猫侧卧在室内窗台，午后侧逆光、窗玻璃水雾、柔和胶片颗粒。</p>
+        </div>
+        <div class="card">
+          <p class="label">模型与参数</p>
+          <table>
+            <tr><td>任务 / 工作流</td><td><code>t2i</code> · <code>wf-z-image-t2i</code>（10 节点原生图）</td></tr>
+            <tr><td>模型</td><td>z-image-turbo-int8（Z-Image Turbo INT8）</td></tr>
+            <tr><td>显存 / 文本编码器</td><td>6.2 GB UNet · qwen_3_4b_fp8_mixed · ae.safetensors</td></tr>
+            <tr><td>分辨率 / 步数</td><td>1024 × 1024 · res_multistep · 8 步 · cfg 1.0</td></tr>
+            <tr><td>Seed / 耗时</td><td>12345 · 10.0 s（排队 0.2 s + 采样 9.8 s）</td></tr>
+            <tr><td>复现命令</td><td><code>generate_image({ prompt, task: "t2i", width: 1024, height: 1024, seed: 12345 })</code></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 图生图 ============ -->
+  <section id="i2i">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>图生图（Image → Image）</h2>
+      <span class="sec-sub">原图 + 新图</span>
+    </div>
+    <div class="grid-2 eq">
+      <div class="card">
+        <figure>
+          <img src="images/i2i-original.png" alt="图生图原图">
+          <figcaption><span class="pill gray">原图</span> images/i2i-original.png（与文生图最终图同源）</figcaption>
+        </figure>
+      </div>
+      <div class="card">
+        <figure>
+          <img src="images/i2i-edited.png" alt="图生图新图：戴红色针织围巾的橘猫">
+          <figcaption><span class="pill green">新图</span> images/i2i-edited.png · 5.0 s</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card">
+        <p class="label">编辑提示词</p>
+        <div class="brief">一只戴着红色针织围巾的橘猫趴在窗台上，午后阳光洒进来，胶片摄影</div>
+        <p class="note">保留原图构图、窗台、水雾玻璃与午后光影，只在橘猫颈部新增红色针织围巾。</p>
+      </div>
+      <div class="card">
+        <p class="label">模型与参数</p>
+        <table>
+          <tr><td>任务 / 工作流</td><td><code>i2i</code> · <code>wf-z-image-i2i</code>（LoadImage → VAEEncode → KSampler）</td></tr>
+          <tr><td>参考原图</td><td class="mono">output/z-image-t2i.png（1024×1024）</td></tr>
+          <tr><td>去噪强度</td><td>denoise 0.6（重绘与保留之间取平衡）</td></tr>
+          <tr><td>Seed / 耗时</td><td>32345 · 5.0 s</td></tr>
+          <tr><td>复现命令</td><td><code>generate_image({ prompt, task: "i2i", images: [原图], denoise: 0.6, seed: 32345 })</code></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 文生视频 ============ -->
+  <section id="t2v">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>文生视频（Text → Video）</h2>
+      <span class="sec-sub">初始提示词 · 中间产物 · 5 秒视频 · 流程图</span>
+    </div>
+    <div class="card">
+      <p class="label">初始提示词（用户 brief）</p>
+      <div class="brief">清晨的海边，一只金色金毛犬沿着湿润的沙滩欢快地小跑，海浪轻轻拍打岸边，镜头跟着它缓缓推进，海浪声与风声，暖色朝阳。</div>
+      <p class="label" style="margin-top:16px">提示词合成器输出（H3 frames 方言，实际送入模型）</p>
+      <pre class="prompt">For the target video, at 0.00 seconds into the target video, the provided text prompt is fully referenced.
+
+integrated_multimodal_description:
+[Shot 1] 平视 中景 缓慢跟拍（镜头跟着它缓缓推进）。清晨的海边，暖色朝阳。一只金色金毛犬沿着湿润的沙滩欢快地小跑。画风：写实电影质感；光线：清晨黄金时刻侧逆光；负面：画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度。
+
+overall_soundscape:
+海浪轻轻拍打岸边；海浪声与风声
+
+non_diegetic_music:
+N/A</pre>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <p class="label">流程图</p>
+      <div class="flow"><img src="diagrams/t2v-flow.svg" alt="文生视频流程图"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <p class="label">5 秒测试视频（H.264 + AAC · 864 × 480 · 24 fps · 124 帧 · 5.1667 s）</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" poster="frames/t2v-poster.jpg">
+          <source src="videos/t2v.mp4" type="video/mp4">
+        </video>
+      </div>
+      <table style="margin-top:14px">
+        <tr><td>模型 / 工作流</td><td>MiniMax H3 FL2VA INT8 · <code>wf-minimax-h3-t2v</code>（13 节点实际执行图）</td></tr>
+        <tr><td>组件</td><td>UNet minimax_h3_fl2va_pruned_int8_convrot（20.97 GB）· 文本编码器 qwen3vl_32b_minimax_h3_nvfp4_awq（15.69 GB）· 视频 VAE int8（2.81 GB）· 音频 VAE fp32（0.61 GB）· 4 步 Turbo LoRA（1.96 GB，强度 0.7）</td></tr>
+        <tr><td>参数</td><td>480P · 16:9 → 864×480 · 24 fps · seconds 5（帧对齐 124 帧）· 4 步 euler/simple · seed 20261223</td></tr>
+        <tr><td>耗时 / Prompt ID</td><td>56.1 s（排队 0.2 s + 采样 55.9 s）· <span class="mono">0b8564eb-381a-49d2-b7c4-25b27dd900fc</span></td></tr>
+        <tr><td>成片</td><td>videos/t2v.mp4 · 1.93 MB · 5.166688 s · 视频 124 帧 h264 864×480@24 · 音频 163 帧 aac</td></tr>
+      </table>
+      <figure style="margin-top:14px">
+        <img src="frames/t2v-contact.jpg" alt="文生视频抽帧缩略图：0.0s 到 5.0s 共 8 帧">
+        <figcaption>中间产物抽帧（0.0 s → 5.0 s，每 0.71 s 取 1 帧）：金毛犬在黄金时刻海滩持续小跑，镜头稳定跟拍。</figcaption>
+      </figure>
+      <p class="label" style="margin-top:16px">中间产物</p>
+      <div class="artifact-grid">
+        <a class="artifact" href="prompts/t2v-prompt.json"><b>提示词与约束</b><span>brief / 最终 prompt / negative / 4 条约束 checks（全 pass）</span><span class="ext">JSON</span></a>
+        <a class="artifact" href="workflows/t2v-executed-workflow.json"><b>实际执行工作流</b><span>ComfyUI /history 取回的 13 节点绑定图（含 seed、LoRA、媒体）</span><span class="ext">JSON</span></a>
+        <a class="artifact" href="workflows/sidecars/t2v-sidecar.json"><b>运行 Sidecar</b><span>promptId / bindings / validation / timing / media 元数据</span><span class="ext">JSON</span></a>
+        <a class="artifact" href="workflows/sidecars/t2v-probe.json"><b>成片探测</b><span>av 探测：容器、流、帧数、时长、音频包数</span><span class="ext">JSON</span></a>
+        <a class="artifact" href="frames/t2v-frame-000.jpg"><b>帧 0.0 s</b><span>起始画面（金毛犬入画）</span><span class="ext">JPG</span></a>
+        <a class="artifact" href="frames/t2v-frame-048.jpg"><b>帧 48（2.0 s）</b><span>中段画面</span><span class="ext">JPG</span></a>
+        <a class="artifact" href="frames/t2v-frame-096.jpg"><b>帧 96（4.0 s）</b><span>尾段画面</span><span class="ext">JPG</span></a>
+        <a class="artifact" href="workflows/t2v-template.json"><b>工作流模板</b><span>resources/workflows/MiniMax H3 文生视频.json</span><span class="ext">JSON</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 图生视频 ============ -->
+  <section id="i2v">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>图生视频（Image → Video）</h2>
+      <span class="sec-sub">原图集 · 中间产物 · 5 秒视频 · 流程图</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <p class="label">原图集（首帧输入）</p>
+        <figure>
+          <img src="images/t2i-final.png" alt="图生视频首帧原图">
+          <figcaption><span class="pill">首帧 · &lt;Picture 1&gt;</span> images/t2i-final.png（1024 × 1024）</figcaption>
+        </figure>
+        <p class="note">本次图生视频为单图首帧模式（frames）：Easy 节点 <code>mode=image</code>，首帧经 LoadImage 上传后绑定到 <code>media_1</code>（执行图中 LoadImage 节点 15，文件名 <span class="mono">my08kzg4_z-image-t2i.png</span>），未使用尾帧与参考图集。</p>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <p class="label">初始提示词（用户 brief）</p>
+          <div class="brief">窗台上的橘猫缓缓抬起头望向窗外，镜头极缓慢推近。环境声：远处轻微的风声与窗玻璃轻响。</div>
+          <p class="label" style="margin-top:16px">提示词合成器输出（H3 frames 方言，实际送入模型）</p>
+          <pre class="prompt">For the target video, at 0.00 seconds into the target video, &lt;Picture 1&gt; (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description:
+[Shot 1] 50mm 平视 中近景 极缓慢推近（镜头极缓慢推近）。窗台上的橘猫。窗台上的橘猫缓缓抬起头望向窗外。画风：写实电影质感；光线：午后暖阳透过玻璃；负面：画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度。
+
+overall_soundscape:
+环境声：远处轻微的风声与窗玻璃轻响
+
+non_diegetic_music:
+N/A</pre>
+        </div>
+        <div class="card">
+          <p class="label">模型与参数</p>
+          <table>
+            <tr><td>任务 / 工作流</td><td><code>i2v</code> · <code>wf-minimax-h3-i2v</code>（14 节点实际执行图，含 LoadImage）</td></tr>
+            <tr><td>参数</td><td>480P · 1:1 → 640×640 · 24 fps · seconds 5（124 帧）· 4 步 euler/simple · seed 20261224</td></tr>
+            <tr><td>耗时 / Prompt ID</td><td>52.1 s · <span class="mono">75f5bf43-aa9a-4f23-b05b-7e7bebe1582d</span></td></tr>
+            <tr><td>成片</td><td>videos/i2v.mp4 · 1.17 MB · 5.166688 s · 视频 124 帧 h264 640×640@24 · 音频 163 帧 aac</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <p class="label">流程图</p>
+      <div class="flow"><img src="diagrams/i2v-flow.svg" alt="图生视频流程图"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <p class="label">5 秒测试视频（H.264 + AAC · 640 × 640 · 24 fps · 124 帧 · 5.1667 s）</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" poster="frames/i2v-poster.jpg">
+          <source src="videos/i2v.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figure style="margin-top:14px">
+        <img src="frames/i2v-contact.jpg" alt="图生视频抽帧缩略图：0.0s 到 5.0s 共 8 帧">
+        <figcaption>中间产物抽帧（0.0 s → 5.0 s）：橘猫从正对镜头缓缓转头望向右侧窗外，镜头极缓推近，首帧外观与窗台环境保持连续。</figcaption>
+      </figure>
+      <p class="label" style="margin-top:16px">中间产物</p>
+      <div class="artifact-grid">
+        <a class="artifact" href="prompts/i2v-prompt.json"><b>提示词与约束</b><span>brief / first_frame / 最终 prompt / negative / 4 条 checks（全 pass）</span><span class="ext">JSON</span></a>
+        <a class="artifact" href="workflows/i2v-executed-workflow.json"><b>实际执行工作流</b><span>ComfyUI /history 取回的 14 节点绑定图：LoadImage → media_1 → MiniMaxH3Easy</span><span class="ext">JSON</span></a>
+        <a class="artifact" href="workflows/sidecars/i2v-sidecar.json"><b>运行 Sidecar</b><span>promptId / bindings / validation / timing / media 元数据</span><span class="ext">JSON</span></a>
+        <a class="artifact" href="workflows/sidecars/i2v-probe.json"><b>成片探测</b><span>av 探测：容器、流、帧数、时长、音频包数</span><span class="ext">JSON</span></a>
+        <a class="artifact" href="frames/i2v-frame-000.jpg"><b>帧 0.0 s</b><span>起始画面（与首帧一致）</span><span class="ext">JPG</span></a>
+        <a class="artifact" href="frames/i2v-frame-048.jpg"><b>帧 48（2.0 s）</b><span>中段画面（转头望向窗外）</span><span class="ext">JPG</span></a>
+        <a class="artifact" href="frames/i2v-frame-096.jpg"><b>帧 96（4.0 s）</b><span>尾段画面</span><span class="ext">JPG</span></a>
+        <a class="artifact" href="workflows/i2v-template.json"><b>工作流模板</b><span>resources/workflows/MiniMax H3 图生视频.json</span><span class="ext">JSON</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 环境与说明 ============ -->
+  <section id="env">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>环境、路由与说明</h2>
+      <span class="sec-sub">已安装工作流 / 权重 / 已知限制</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <p class="label">安装与登记</p>
+        <table>
+          <tr><td>ComfyUI</td><td>0.48.0（portable 引擎目录 <span class="mono">C:/Users/10792/.dsh-vision-generation/engines/comfyui/ComfyUI_windows_portable</span>），服务端口 8188</td></tr>
+          <tr><td>节点包</td><td>ComfyUI-MiniMaxH3-Easy（MiniMaxH3Easy / EasyLoader / EasyOutput）、ComfyUI-DreamStudio-Nodes、Comfyui_Minimax_h3_latent_Upscaler</td></tr>
+          <tr><td>H3 权重（42.03 GB）</td><td>diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors（20.97 GB）· text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors（15.69 GB）· vae/minimax_h3_video_vae_int8_convrot.safetensors（2.81 GB）· vae/minimax_h3_audio_vae_fp32.safetensors（0.61 GB）· loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors（1.96 GB）· 均校验尺寸后从 ModelScope Comfy-Org/MiniMax-H3 下载</td></tr>
+          <tr><td>Z-Image 权重</td><td>z_image_turbo_int8_convrot.safetensors（6.2 GB）· qwen_3_4b_fp8_mixed.safetensors（5.6 GB）· ae.safetensors（335 MB）</td></tr>
+          <tr><td>工作流</td><td><code>wf-z-image-t2i</code> / <code>wf-z-image-i2i</code> / <code>wf-minimax-h3-t2v</code> / <code>wf-minimax-h3-i2v</code>，登记于 <span class="mono">~/.dsh-vision-generation/registry.json</span>；默认 active = <code>wf-z-image-t2i</code></td></tr>
+          <tr><td>跨模型自动路由</td><td><code>generate_image</code>/<code>generate_video</code> 按 task 在注册表全部模型里选工作流：t2v → h3-t2v；i2v/flf2v → h3-i2v；i2i → z-image-i2i；t2i → z-image-t2i；模型绑定自动取各模型 files 角色（unet/text_encoder/video_vae/audio_vae/lora1）</td></tr>
+        </table>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <p class="label">验收对照</p>
+          <ul class="checklist">
+            <li>文生图：最终图 + 对应提示词</li>
+            <li>图生图：原图 + 新图</li>
+            <li>文生视频：初始提示词 + 中间产物 + 5 秒视频</li>
+            <li>图生视频：原图集 + 中间产物 + 5 秒视频</li>
+            <li>文生视频：流程图 + 视频展示</li>
+            <li>图生视频：流程图 + 视频展示</li>
+            <li>插件测试 <code>node scripts/test-vision-flow.mjs</code> 9 / 9</li>
+            <li>权重尺寸校验、实际执行图核对</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <b>说明与限制：</b><br>
+          ① H3 帧数按 <code>block_count × 17 + 5</code> 对齐，24 fps 下 5 秒请求实际生成 124 帧（5.1667 s），这是模型原生帧对齐行为，不是时长错误。<br>
+          ② 本次安装并实测了 FL2VA（首帧/文生）权重与对应的 t2v / i2v 模板；<code>ref2v</code> 参考生视频需要 ref2va 权重（模板中 ref2va_model 为「无」），本次未安装，未在本次验收范围内。<br>
+          ③ 提示词优化在插件侧由 <code>compose_video_prompts</code> 完成（8 项指标 / 约束检查 / H3 frames 与 reference 两种方言），节点侧 <code>prompt_optimizer_settings</code> 保持 False，避免重复改写。<br>
+          ④ 视频生成使用 4 步 Turbo LoRA（强度 0.7）+ euler/simple；16 GB 显存通过 ComfyUI 0.48 动态显存卸载容纳 20.97 GB UNet 与 15.69 GB 文本编码器。
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <p class="label">复现要点</p>
+      <table>
+        <tr><td>准备</td><td>启动 ComfyUI（portable 引擎，端口 8188）；确认 4 个工作流登记在 registry.json 且模型 files 指向上文 5 个 H3 文件 + Z-Image 文件</td></tr>
+        <tr><td>文生图</td><td><code>generate_image({ prompt: "一只趴在窗台上的橘猫，午后阳光，胶片摄影", task: "t2i", single_image_ok: true, width: 1024, height: 1024, seed: 12345, output_path: ".../z-image-t2i.png" })</code></td></tr>
+        <tr><td>图生图</td><td><code>generate_image({ prompt: "一只戴着红色针织围巾的橘猫趴在窗台上，午后阳光洒进来，胶片摄影", task: "i2i", images: [".../z-image-t2i.png"], denoise: 0.6, seed: 32345, output_path: ".../z-image-i2i-1.png" })</code></td></tr>
+        <tr><td>文生视频</td><td>先用 <code>compose_video_prompts</code>（action=compose, mode=t2v, dialect=frames, duration=5, ratio=16:9, audio=true，带 style/lighting/camera/brief），再 <code>generate_video({ prompt, task: "t2v", duration: 5, fps: 24, resolution: "480P", aspect_ratio: "16:9", seed: 20261223, output_path: ".../test-t2v.mp4" })</code></td></tr>
+        <tr><td>图生视频</td><td>先用 <code>compose_video_prompts</code>（mode=i2v, dialect=frames, first_frame="窗台上的橘猫", brief 单句），再 <code>generate_video({ prompt, task: "i2v", first_frame: ".../z-image-t2i.png", duration: 5, fps: 24, resolution: "480P", aspect_ratio: "1:1", seed: 20261224, output_path: ".../test-i2v.mp4" })</code></td></tr>
+      </table>
+      <p class="note">脚本位置：<span class="mono">output/artifacts/demo/run-t2v.mjs</span>、<span class="mono">output/artifacts/demo/run-i2v.mjs</span>（含合成提示词参数）；本次实测全部素材已复制到 <span class="mono">output/vision-demo/</span>。</p>
+    </div>
+  </section>
+
+  <footer>
+    dsh-vision-generation v0.4.0 · 全链路实测报告 · 生成于 2026-12-23 · 本报告单文件离线可读（依赖同目录 images / videos / frames / diagrams / prompts / workflows 资源）
+  </footer>
+</div>
+</body>
+</html>

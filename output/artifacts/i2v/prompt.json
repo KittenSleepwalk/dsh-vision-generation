@@ -1,0 +1,72 @@
+{
+  "brief": "窗台上的橘猫缓缓抬起头望向窗外，镜头极缓慢推近。环境声：远处轻微的风声与窗玻璃轻响。",
+  "first_frame": "D:\\AIProgram\\插件\\dsh-vision-generation（dsh-image-generation强化版）/output/z-image-t2i.png",
+  "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description:\n[Shot 1] 50mm 平视 中近景 极缓慢推近（镜头极缓慢推近）。窗台上的橘猫。窗台上的橘猫缓缓抬起头望向窗外。画风：写实电影质感；光线：午后暖阳透过玻璃；负面：画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度。\n\noverall_soundscape:\n环境声：远处轻微的风声与窗玻璃轻响\n\nnon_diegetic_music:\nN/A",
+  "negative_prompt": "画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度",
+  "constraints": [
+    {
+      "id": "C1",
+      "type": "timeline",
+      "text": "0.0–5.0秒：缓缓抬起头望向窗外",
+      "verify": "提示词包含该时间段与该动作描述（前 4 字：缓缓抬起）",
+      "required": false
+    },
+    {
+      "id": "C2",
+      "type": "audio",
+      "text": "声音：对白/旁白/音效/环境声按描述生成",
+      "verify": "提示词【声音】段包含对应描述",
+      "required": true
+    },
+    {
+      "id": "C3",
+      "type": "negative",
+      "text": "避免常见瑕疵：画面闪烁、抖动、主体变形、多余肢体、五官崩坏",
+      "verify": "negative_prompt 至少 3 项，覆盖畸形/闪烁/水印等",
+      "required": true
+    },
+    {
+      "id": "C4",
+      "type": "timeline",
+      "text": "总时长 5.0 秒；画幅 1:1",
+      "verify": "参数 duration=5, aspect_ratio=1:1",
+      "required": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "C1",
+      "type": "timeline",
+      "text": "0.0–5.0秒：缓缓抬起头望向窗外",
+      "verify": "提示词包含该时间段与该动作描述（前 4 字：缓缓抬起）",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "C2",
+      "type": "audio",
+      "text": "声音：对白/旁白/音效/环境声按描述生成",
+      "verify": "提示词【声音】段包含对应描述",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "C3",
+      "type": "negative",
+      "text": "避免常见瑕疵：画面闪烁、抖动、主体变形、多余肢体、五官崩坏",
+      "verify": "negative_prompt 至少 3 项，覆盖畸形/闪烁/水印等",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "C4",
+      "type": "timeline",
+      "text": "总时长 5.0 秒；画幅 1:1",
+      "verify": "参数 duration=5, aspect_ratio=1:1",
+      "status": "pass",
+      "note": ""
+    }
+  ],
+  "dialect": "frames",
+  "natural_prompt": "【参考】\n首帧：<Picture 1>；后续画面从首帧自然延续，主体外观、服装与环境保持一致。\n\n【主体与场景】\n窗台上的橘猫\n\n【动作与时间轴】\n从首帧开始，画面中的运动与变化如下：\n[0.0–5.0秒] 缓缓抬起头望向窗外\n\n【镜头】\n景别：中近景\n机位/角度：平视\n运镜：极缓慢推近\n焦段/景深：50mm\n镜头描述：镜头极缓慢推近\n\n【风格与光线】\n风格：写实电影质感\n光线与色调：午后暖阳透过玻璃\n\n【声音】\n对白：无对白\n环境声：环境声：远处轻微的风声与窗玻璃轻响\n\n【连续性】\n保持首帧中主体外观、服装、场景与光线连续，不发生突变\n画幅比例：1:1\n总时长：5.0 秒"
+}

@@ -1,0 +1,71 @@
+{
+  "brief": "清晨的海边，一只金色金毛犬沿着湿润的沙滩欢快地小跑，海浪轻轻拍打岸边，镜头跟着它缓缓推进，海浪声与风声，暖色朝阳。",
+  "prompt": "For the target video, at 0.00 seconds into the target video, the provided text prompt is fully referenced.\n\nintegrated_multimodal_description:\n[Shot 1] 平视 中景 缓慢跟拍（镜头跟着它缓缓推进）。清晨的海边，暖色朝阳。一只金色金毛犬沿着湿润的沙滩欢快地小跑。画风：写实电影质感；光线：清晨黄金时刻侧逆光；负面：画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度。\n\noverall_soundscape:\n海浪轻轻拍打岸边；海浪声与风声\n\nnon_diegetic_music:\nN/A",
+  "negative_prompt": "画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度",
+  "constraints": [
+    {
+      "id": "C1",
+      "type": "timeline",
+      "text": "0.0–5.0秒：一只金色金毛犬沿着湿润的沙滩欢快地小跑",
+      "verify": "提示词包含该时间段与该动作描述（前 4 字：一只金色）",
+      "required": false
+    },
+    {
+      "id": "C2",
+      "type": "audio",
+      "text": "声音：对白/旁白/音效/环境声按描述生成",
+      "verify": "提示词【声音】段包含对应描述",
+      "required": true
+    },
+    {
+      "id": "C3",
+      "type": "negative",
+      "text": "避免常见瑕疵：画面闪烁、抖动、主体变形、多余肢体、五官崩坏",
+      "verify": "negative_prompt 至少 3 项，覆盖畸形/闪烁/水印等",
+      "required": true
+    },
+    {
+      "id": "C4",
+      "type": "timeline",
+      "text": "总时长 5.0 秒；画幅 16:9",
+      "verify": "参数 duration=5, aspect_ratio=16:9",
+      "required": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "C1",
+      "type": "timeline",
+      "text": "0.0–5.0秒：一只金色金毛犬沿着湿润的沙滩欢快地小跑",
+      "verify": "提示词包含该时间段与该动作描述（前 4 字：一只金色）",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "C2",
+      "type": "audio",
+      "text": "声音：对白/旁白/音效/环境声按描述生成",
+      "verify": "提示词【声音】段包含对应描述",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "C3",
+      "type": "negative",
+      "text": "避免常见瑕疵：画面闪烁、抖动、主体变形、多余肢体、五官崩坏",
+      "verify": "negative_prompt 至少 3 项，覆盖畸形/闪烁/水印等",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "C4",
+      "type": "timeline",
+      "text": "总时长 5.0 秒；画幅 16:9",
+      "verify": "参数 duration=5, aspect_ratio=16:9",
+      "status": "pass",
+      "note": ""
+    }
+  ],
+  "dialect": "frames",
+  "natural_prompt": "【主体与场景】\n清晨的海边；场景：暖色朝阳\n\n【动作与时间轴】\n[0.0–5.0秒] 一只金色金毛犬沿着湿润的沙滩欢快地小跑\n\n【镜头】\n景别：中景\n机位/角度：平视\n运镜：缓慢跟拍\n镜头描述：镜头跟着它缓缓推进\n\n【风格与光线】\n风格：写实电影质感\n光线与色调：清晨黄金时刻侧逆光\n\n【声音】\n对白：无对白\n环境声：海浪轻轻拍打岸边；海浪声与风声\n\n【连续性】\n同一主体在整段视频中外观、服装保持连续，动作符合物理规律\n画幅比例：16:9\n总时长：5.0 秒"
+}

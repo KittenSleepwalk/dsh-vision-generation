@@ -1,0 +1,30 @@
+{
+  "file": "test-t2v.mp4",
+  "size": 1925534,
+  "container": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duration_s": 5.166688,
+  "streams": [
+    {
+      "type": "video",
+      "codec": "h264",
+      "width": 864,
+      "height": 480,
+      "fps": "24/1",
+      "frames": 124,
+      "duration_s": 5.166666666666667
+    },
+    {
+      "type": "audio",
+      "codec": "aac",
+      "width": null,
+      "height": null,
+      "fps": "",
+      "frames": 163,
+      "duration_s": 5.1666875
+    }
+  ],
+  "decoded_video_frames": 124,
+  "audio_streams": 1,
+  "audio_codec": "aac",
+  "audio_packets": 162
+}

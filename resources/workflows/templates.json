@@ -1,0 +1,418 @@
+{
+  "schema": "dsh-vision-workflow-templates/1",
+  "templates": [
+    {
+      "name": "Qwen2.1文生图",
+      "file": "Qwen2.1文生图.json",
+      "family": "picture",
+      "kind": "t2i",
+      "modes": [],
+      "tags": [
+        "文生图"
+      ],
+      "description": "Qwen 2.1 文生图（dream-studio 内置模板，含两枚 LoRA 槽，可在 workflowModels 中替换模型文件）",
+      "paramMap": {
+        "prompt": "5.text",
+        "negative_prompt": "6.text",
+        "seed": "8.seed",
+        "steps": "8.steps",
+        "cfg": "8.cfg",
+        "width": "7.width",
+        "height": "7.height"
+      },
+      "modelSlots": {
+        "unet": "1.unet_name",
+        "clip": "2.clip_name",
+        "vae": "3.vae_name",
+        "lora1": "12.lora_name",
+        "lora2": "13.lora_name"
+      },
+      "media": [],
+      "guides": []
+    },
+    {
+      "name": "Qwen2.1万能图生图",
+      "file": "Qwen2.1万能图生图.json",
+      "family": "picture",
+      "kind": "i2i",
+      "modes": [],
+      "tags": [
+        "图生图",
+        "参考图生图"
+      ],
+      "description": "Qwen 2.1 万能图生图（参考图编辑，最多两张参考图）",
+      "paramMap": {
+        "prompt": "21.prompt",
+        "negative_prompt": "21.negative_prompt",
+        "seed": "8.seed",
+        "steps": "8.steps",
+        "cfg": "8.cfg",
+        "resolution": "21.resolution",
+        "width": "26.width",
+        "height": "26.height"
+      },
+      "modelSlots": {
+        "unet": "1.unet_name",
+        "clip": "2.clip_name",
+        "vae": "3.vae_name",
+        "lora1": "12.lora_name",
+        "lora2": "13.lora_name"
+      },
+      "media": [
+        {
+          "role": "reference",
+          "node": "20",
+          "input": "image"
+        },
+        {
+          "role": "reference",
+          "node": "22",
+          "input": "image"
+        }
+      ],
+      "guides": []
+    },
+    {
+      "name": "时空造梦全能工作流",
+      "file": "时空造梦全能工作流.json",
+      "family": "film",
+      "kind": "i2v",
+      "modes": [
+        "frames",
+        "reference"
+      ],
+      "tags": [
+        "图生视频",
+        "参考生视频",
+        "首尾帧",
+        "关键帧引导",
+        "LoRA",
+        "音频"
+      ],
+      "description": "MiniMax H3 全能视频工作流（参考生视频/帧引导/关键帧引导，前端可多次装关键帧）",
+      "paramMap": {
+        "prompt": "21.prompt",
+        "seed": "53.noise_seed",
+        "duration": "21.seconds",
+        "fps": "21.fps",
+        "width": "21.width",
+        "height": "21.height",
+        "ratio": "21.aspect_ratio",
+        "resolution": "21.resolution"
+      },
+      "modelSlots": {
+        "unet": "45.unet_name",
+        "text_encoder": "20.text_encoder",
+        "video_vae": "20.video_vae",
+        "audio_vae": "20.audio_vae",
+        "lora1": "42.lora_name",
+        "lora2": "107.lora_name"
+      },
+      "media": [
+        {
+          "role": "reference",
+          "node": "10",
+          "input": "image"
+        },
+        {
+          "role": "reference",
+          "node": "11",
+          "input": "image"
+        },
+        {
+          "role": "reference",
+          "node": "12",
+          "input": "image"
+        },
+        {
+          "role": "reference",
+          "node": "13",
+          "input": "image"
+        },
+        {
+          "role": "reference",
+          "node": "14",
+          "input": "image"
+        },
+        {
+          "role": "reference",
+          "node": "15",
+          "input": "image"
+        }
+      ],
+      "guides": [
+        "30",
+        "31",
+        "32",
+        "33"
+      ],
+      "guide": {
+        "imageInput": "image",
+        "frameIdx": "frame_idx",
+        "fpsFrom": "21.fps"
+      },
+      "notes": "依赖 MiniMax H3 系列自定义节点与模型；缺节点时 validate 会列出缺失 class_type"
+    },
+    {
+      "name": "时空造梦-独立二采",
+      "file": "时空造梦-独立二采.json",
+      "family": "second-pass",
+      "kind": "second-pass",
+      "modes": [],
+      "tags": [
+        "图生视频",
+        "二采",
+        "参考生视频",
+        "LoRA",
+        "音频"
+      ],
+      "description": "独立二采（低 denoise 精修，参考图引导）",
+      "paramMap": {
+        "prompt": "21.prompt",
+        "seed": "53.noise_seed",
+        "duration": "21.seconds",
+        "fps": "21.fps",
+        "width": "21.width",
+        "height": "21.height",
+        "ratio": "21.aspect_ratio",
+        "denoise": "66.denoise",
+        "steps": "66.steps"
+      },
+      "modelSlots": {
+        "unet": "45.unet_name",
+        "text_encoder": "20.text_encoder",
+        "video_vae": "20.video_vae",
+        "audio_vae": "20.audio_vae",
+        "lora": "96.lora_name"
+      },
+      "media": [
+        {
+          "role": "reference",
+          "node": "116",
+          "input": "image"
+        },
+        {
+          "role": "reference",
+          "node": "117",
+          "input": "image"
+        },
+        {
+          "role": "reference",
+          "node": "118",
+          "input": "image"
+        },
+        {
+          "role": "reference",
+          "node": "119",
+          "input": "image"
+        }
+      ],
+      "guides": []
+    },
+    {
+      "name": "时空造梦-2K放大",
+      "file": "时空造梦-2K放大.json",
+      "family": "video-upscale",
+      "kind": "video-upscale",
+      "modes": [],
+      "tags": [
+        "视频放大",
+        "2K放大"
+      ],
+      "description": "视频超分放大 2K（RelayVSR，需 LoadVideo 与 RelayVSR 节点）",
+      "paramMap": {
+        "seed": "6.seed"
+      },
+      "modelSlots": {
+        "unet": "3.unet_name",
+        "vae": "4.vae_name"
+      },
+      "media": [
+        {
+          "role": "video",
+          "node": "1",
+          "input": "file"
+        }
+      ],
+      "guides": []
+    },
+    {
+      "name": "时空造梦-4K放大",
+      "file": "时空造梦-4K放大.json",
+      "family": "video-upscale",
+      "kind": "video-upscale",
+      "modes": [],
+      "tags": [
+        "视频放大",
+        "4K放大"
+      ],
+      "description": "视频超分放大 4K",
+      "paramMap": {
+        "seed": "6.seed"
+      },
+      "modelSlots": {
+        "unet": "3.unet_name",
+        "vae": "4.vae_name"
+      },
+      "media": [
+        {
+          "role": "video",
+          "node": "1",
+          "input": "file"
+        }
+      ],
+      "guides": []
+    },
+    {
+      "name": "时空造梦-视频补帧",
+      "file": "时空造梦-视频补帧.json",
+      "family": "video-interp",
+      "kind": "video-interp",
+      "modes": [],
+      "tags": [
+        "视频补帧"
+      ],
+      "description": "视频补帧（FILM 模型，需 FrameInterpolationModelLoader 节点）",
+      "paramMap": {},
+      "modelSlots": {
+        "interp": "16:1.model_name"
+      },
+      "media": [
+        {
+          "role": "video",
+          "node": "4",
+          "input": "file"
+        }
+      ],
+      "guides": []
+    },
+    {
+      "name": "Z-Image Turbo 文生图",
+      "file": "Z-Image Turbo 文生图.json",
+      "family": "z-image",
+      "kind": "t2i",
+      "modes": [],
+      "tags": [
+        "文生图",
+        "Z-Image"
+      ],
+      "description": "Z-Image Turbo 8 步蒸馏文生图（ComfyUI 内置蓝图；权重 z_image_turbo_int8_convrot + qwen_3_4b_fp8_mixed + ae）",
+      "paramMap": {
+        "prompt": "5.text",
+        "seed": "8.seed",
+        "steps": "8.steps",
+        "cfg": "8.cfg",
+        "width": "7.width",
+        "height": "7.height",
+        "shift": "4.shift"
+      },
+      "modelSlots": {
+        "unet": "1.unet_name",
+        "clip": "2.clip_name",
+        "vae": "3.vae_name"
+      },
+      "media": [],
+      "guides": []
+    },
+    {
+      "name": "Z-Image Turbo 图生图",
+      "file": "Z-Image Turbo 图生图.json",
+      "family": "z-image",
+      "kind": "i2i",
+      "modes": [],
+      "tags": [
+        "图生图",
+        "Z-Image"
+      ],
+      "description": "Z-Image Turbo 图生图（LoadImage → VAEEncode → KSampler denoise 0.65 → VAEDecode），保持输入画幅",
+      "paramMap": {
+        "prompt": "5.text",
+        "seed": "8.seed",
+        "steps": "8.steps",
+        "cfg": "8.cfg",
+        "denoise": "8.denoise",
+        "shift": "4.shift"
+      },
+      "modelSlots": {
+        "unet": "1.unet_name",
+        "clip": "2.clip_name",
+        "vae": "3.vae_name"
+      },
+      "media": [
+        {
+          "role": "reference",
+          "node": "11",
+          "input": "image"
+        }
+      ],
+      "guides": []
+    },
+    {
+      "name": "MiniMax H3 文生视频",
+      "file": "MiniMax H3 文生视频.json",
+      "family": "film",
+      "kind": "t2v",
+      "modes": [
+        "text"
+      ],
+      "tags": [
+        "文生视频",
+        "音频",
+        "LoRA"
+      ],
+      "description": "MiniMax H3 FL2VA（int8 权重 + 4 步 Turbo LoRA + 音频 VAE）文生视频：Easy 一体化节点、支持 480P/5s/24fps 及自定义尺寸",
+      "paramMap": {
+        "prompt": "2.prompt",
+        "seed": "6.noise_seed",
+        "duration": "2.seconds",
+        "fps": "2.fps",
+        "ratio": "2.aspect_ratio",
+        "steps": "8.steps",
+        "denoise": "8.denoise"
+      },
+      "modelSlots": {
+        "unet": "1.fl2va_model",
+        "text_encoder": "1.text_encoder",
+        "video_vae": "1.video_vae",
+        "audio_vae": "1.audio_vae",
+        "lora1": "4.lora_name"
+      },
+      "media": [],
+      "guides": []
+    },
+    {
+      "name": "MiniMax H3 图生视频",
+      "file": "MiniMax H3 图生视频.json",
+      "family": "film",
+      "kind": "i2v",
+      "modes": [
+        "frames"
+      ],
+      "tags": [
+        "图生视频",
+        "首尾帧",
+        "音频",
+        "LoRA"
+      ],
+      "description": "MiniMax H3 FL2VA 图生视频（首帧/尾帧条件图，480P/5s/24fps，带音频）",
+      "paramMap": {
+        "prompt": "2.prompt",
+        "seed": "6.noise_seed",
+        "duration": "2.seconds",
+        "fps": "2.fps",
+        "ratio": "2.aspect_ratio",
+        "steps": "8.steps",
+        "denoise": "8.denoise"
+      },
+      "modelSlots": {
+        "unet": "1.fl2va_model",
+        "text_encoder": "1.text_encoder",
+        "video_vae": "1.video_vae",
+        "audio_vae": "1.audio_vae",
+        "lora1": "4.lora_name"
+      },
+      "media": [],
+      "guides": []
+    }
+  ]
+}

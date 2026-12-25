@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 285" width="1240" height="285" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5ff"/></linearGradient>
+  <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/></filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<rect x="0" y="0" width="1240" height="285" rx="22" fill="#f8fafc"/>
+<rect x="24" y="22" width="6" height="30" rx="3" fill="url(#acc)"/>
+<text x="42" y="45" font-size="21" font-weight="700" fill="#0f172a">文生视频（T2V）实测流程 · MiniMax H3 FL2VA INT8</text>
+<text x="1214" y="44" text-anchor="end" font-size="13" fill="#64748b">seed 20261223 · 实际 5.17s</text>
+<g filter="url(#sh)"><rect x="26" y="86" width="208" height="108" rx="14" fill="url(#g1)" stroke="#c7d2fe" stroke-width="1.4"/></g>
+<rect x="26" y="86" width="208" height="30" rx="14" fill="#eef2ff"/><rect x="26" y="100" width="208" height="16" fill="#eef2ff"/>
+<text x="40" y="106" font-size="14" font-weight="700" fill="#3730a3">① 需求</text>
+<text x="40" y="135" font-size="12.5" fill="#334155">brief: 金毛犬清晨</text>
+<text x="40" y="152" font-size="12.5" fill="#334155">海边小跑 + 跟拍</text>
+<text x="40" y="169" font-size="12.5" fill="#334155">+ 海浪声/风声</text>
+<text x="40" y="185" font-size="11" fill="#64748b">用户原话</text>
+<line x1="236" y1="140.0" x2="250" y2="140.0" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<g filter="url(#sh)"><rect x="254" y="86" width="208" height="108" rx="14" fill="url(#g1)" stroke="#c7d2fe" stroke-width="1.4"/></g>
+<rect x="254" y="86" width="208" height="30" rx="14" fill="#eef2ff"/><rect x="254" y="100" width="208" height="16" fill="#eef2ff"/>
+<text x="268" y="106" font-size="14" font-weight="700" fill="#3730a3">② 提示词合成</text>
+<text x="268" y="135" font-size="12.5" fill="#334155">compose_video_prompts</text>
+<text x="268" y="152" font-size="12.5" fill="#334155">方言 frames (H3)</text>
+<text x="268" y="169" font-size="12.5" fill="#334155">时间轴+声音+8项指标</text>
+<text x="268" y="185" font-size="11" fill="#64748b">lib/prompt-tools.js</text>
+<line x1="464" y1="140.0" x2="478" y2="140.0" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<g filter="url(#sh)"><rect x="482" y="86" width="208" height="108" rx="14" fill="url(#g1)" stroke="#c7d2fe" stroke-width="1.4"/></g>
+<rect x="482" y="86" width="208" height="30" rx="14" fill="#eef2ff"/><rect x="482" y="100" width="208" height="16" fill="#eef2ff"/>
+<text x="496" y="106" font-size="14" font-weight="700" fill="#3730a3">③ 任务路由</text>
+<text x="496" y="135" font-size="12.5" fill="#334155">generate_video</text>
+<text x="496" y="152" font-size="12.5" fill="#334155">task=t2v</text>
+<text x="496" y="169" font-size="12.5" fill="#334155">→ wf-minimax-h3-t2v</text>
+<text x="496" y="185" font-size="11" fill="#64748b">自动跨模型匹配</text>
+<line x1="692" y1="140.0" x2="706" y2="140.0" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<g filter="url(#sh)"><rect x="710" y="86" width="208" height="108" rx="14" fill="url(#g1)" stroke="#c7d2fe" stroke-width="1.4"/></g>
+<rect x="710" y="86" width="208" height="30" rx="14" fill="#eef2ff"/><rect x="710" y="100" width="208" height="16" fill="#eef2ff"/>
+<text x="724" y="106" font-size="14" font-weight="700" fill="#3730a3">④ 原生工作流执行</text>
+<text x="724" y="135" font-size="12.5" fill="#334155">MiniMax H3 Easy 节点</text>
+<text x="724" y="152" font-size="12.5" fill="#334155">4 步 Turbo LoRA</text>
+<text x="724" y="169" font-size="12.5" fill="#334155">480P 16:9 · 24fps</text>
+<text x="724" y="185" font-size="11" fill="#64748b">ComfyUI 0.48 原生节点图</text>
+<line x1="920" y1="140.0" x2="934" y2="140.0" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<g filter="url(#sh)"><rect x="938" y="86" width="208" height="108" rx="14" fill="url(#g1)" stroke="#c7d2fe" stroke-width="1.4"/></g>
+<rect x="938" y="86" width="208" height="30" rx="14" fill="#eef2ff"/><rect x="938" y="100" width="208" height="16" fill="#eef2ff"/>
+<text x="952" y="106" font-size="14" font-weight="700" fill="#3730a3">⑤ 成片产出</text>
+<text x="952" y="135" font-size="12.5" fill="#334155">864×480 · 124 帧</text>
+<text x="952" y="152" font-size="12.5" fill="#334155">5.17s · H.264 + AAC</text>
+<text x="952" y="169" font-size="12.5" fill="#334155">耗时 56.1s</text>
+<text x="952" y="185" font-size="11" fill="#64748b">videos/t2v.mp4</text>
+</svg>

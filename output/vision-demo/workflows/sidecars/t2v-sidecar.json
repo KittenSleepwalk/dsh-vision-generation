@@ -1,0 +1,149 @@
+{
+  "plugin": "dsh-vision-generation",
+  "mode": "native-video",
+  "engine": {
+    "id": "comfyui-local",
+    "name": "ComfyUI（本地）",
+    "adapter": "comfyui",
+    "version": "v0.48.0"
+  },
+  "model": {
+    "id": "minimax-h3-fl2va-int8",
+    "name": "MiniMax H3 FL2VA INT8（视频 + 音频）",
+    "family": "film"
+  },
+  "workflow": {
+    "id": "wf-minimax-h3-t2v",
+    "name": "MiniMax H3 文生视频",
+    "kind": "t2v",
+    "task": "t2v",
+    "source": "builtin",
+    "tags": [
+      "文生视频",
+      "LoRA",
+      "音频"
+    ]
+  },
+  "prompt": "For the target video, at 0.00 seconds into the target video, the provided text prompt is fully referenced.\n\nintegrated_multimodal_description:\n[Shot 1] 平视 中景 缓慢跟拍（镜头跟着它缓缓推进）。清晨的海边，暖色朝阳。一只金色金毛犬沿着湿润的沙滩欢快地小跑。画风：写实电影质感；光线：清晨黄金时刻侧逆光；负面：画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度。\n\noverall_soundscape:\n海浪轻轻拍打岸边；海浪声与风声\n\nnon_diegetic_music:\nN/A",
+  "negative_prompt": "画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度",
+  "params": {
+    "prompt": "For the target video, at 0.00 seconds into the target video, the provided text prompt is fully referenced.\n\nintegrated_multimodal_description:\n[Shot 1] 平视 中景 缓慢跟拍（镜头跟着它缓缓推进）。清晨的海边，暖色朝阳。一只金色金毛犬沿着湿润的沙滩欢快地小跑。画风：写实电影质感；光线：清晨黄金时刻侧逆光；负面：画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度。\n\noverall_soundscape:\n海浪轻轻拍打岸边；海浪声与风声\n\nnon_diegetic_music:\nN/A",
+    "negative_prompt": "画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度",
+    "seed": 20261223,
+    "duration": 5,
+    "fps": 24,
+    "ratio": "16:9",
+    "resolutionLevel": "480P",
+    "timeoutMs": 1500000,
+    "prefix": "ks-20261223-223603"
+  },
+  "files": {
+    "reference": []
+  },
+  "promptId": "0b8564eb-381a-49d2-b7c4-25b27dd900fc",
+  "media": [
+    {
+      "filename": "dsh-h3_00001_.mp4",
+      "subfolder": "video",
+      "type": "output",
+      "metadata": {
+        "kind": "video",
+        "width": 864,
+        "height": 480,
+        "duration": 5.166666666666667,
+        "fps": 24,
+        "frame_count": 124
+      },
+      "mediaKind": "video"
+    }
+  ],
+  "bindings": [
+    {
+      "parameter": "prompt",
+      "path": "2.prompt",
+      "value": "For the target video, at 0.00 seconds into the target video, the provided text prompt is fully referenced.\n\nintegrated_multimodal_description:\n[Shot 1] 平视 中景 缓慢跟拍（镜头跟着它缓缓推进）。清晨的海边，暖色朝阳。一只金色金毛犬沿着湿润的沙滩欢快地小跑。画风：写实电影质感；光线：清晨黄金时刻侧逆光；负面：画面闪烁，抖动，主体变形，多余肢体，五官崩坏，水印，文字，卡顿，鬼影，低清晰度。\n\noverall_soundscape:\n海浪轻轻拍打岸边；海浪声与风声\n\nnon_diegetic_music:\nN/A"
+    },
+    {
+      "parameter": "seed",
+      "path": "6.noise_seed",
+      "value": 20261223
+    },
+    {
+      "parameter": "duration",
+      "path": "2.seconds",
+      "value": 5
+    },
+    {
+      "parameter": "fps",
+      "path": "2.fps",
+      "value": 24
+    },
+    {
+      "parameter": "ratio",
+      "path": "2.aspect_ratio",
+      "value": "16:9"
+    },
+    {
+      "parameter": "model:unet",
+      "path": "1.fl2va_model",
+      "value": "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+    },
+    {
+      "parameter": "model:text_encoder",
+      "path": "1.text_encoder",
+      "value": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    },
+    {
+      "parameter": "model:video_vae",
+      "path": "1.video_vae",
+      "value": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    {
+      "parameter": "model:audio_vae",
+      "path": "1.audio_vae",
+      "value": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    {
+      "parameter": "model:lora1",
+      "path": "4.lora_name",
+      "value": "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+    },
+    {
+      "parameter": "media",
+      "value": []
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "节点 13 (SaveVideo) 的输入 format.codec 不在 object_info 里（可能仅用于前端或版本差异）"
+    ],
+    "missingClasses": []
+  },
+  "gate": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "png_header",
+        "ok": false,
+        "detail": "不是 PNG 文件"
+      },
+      {
+        "name": "file_size",
+        "ok": true,
+        "detail": "1925534 bytes"
+      }
+    ],
+    "info": {
+      "ok": false,
+      "reason": "不是 PNG 文件"
+    },
+    "size": 1925534
+  },
+  "durationMs": 56083,
+  "server": {
+    "baseUrl": "http://127.0.0.1:8188",
+    "startedByUs": false
+  }
+}

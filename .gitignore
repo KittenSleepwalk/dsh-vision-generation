@@ -1,0 +1,8 @@
+node_modules/
+doc2/
+.testhome/
+gen/
+*.tgz
+*.log
+.DS_Store
+Thumbs.db

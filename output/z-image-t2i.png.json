@@ -1,0 +1,137 @@
+{
+  "plugin": "dsh-vision-generation",
+  "mode": "native-video",
+  "engine": {
+    "id": "comfyui-local",
+    "name": "ComfyUI（本地）",
+    "adapter": "comfyui",
+    "version": "v0.48.0"
+  },
+  "model": {
+    "id": "z-image-turbo-int8",
+    "name": "Z-Image Turbo INT8",
+    "family": "z-image"
+  },
+  "workflow": {
+    "id": "wf-z-image-t2i",
+    "name": "Z-Image Turbo 文生图",
+    "kind": "t2i",
+    "task": "t2i",
+    "source": "builtin",
+    "tags": [
+      "文生图",
+      "Z-Image"
+    ]
+  },
+  "prompt": "一只趴在窗台上的橘猫，午后阳光，胶片摄影",
+  "negative_prompt": "",
+  "params": {
+    "prompt": "一只趴在窗台上的橘猫，午后阳光，胶片摄影",
+    "negative_prompt": "",
+    "seed": 12345,
+    "width": 1024,
+    "height": 1024,
+    "timeoutMs": 1800000,
+    "prefix": "ks-20261223-222649"
+  },
+  "files": {
+    "reference": []
+  },
+  "promptId": "3c090aa9-b203-45be-ab88-2ac8c6ce9c52",
+  "media": [
+    {
+      "filename": "z-image_00001_.png",
+      "subfolder": "",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 1024,
+        "height": 1024
+      },
+      "mediaKind": "image"
+    }
+  ],
+  "bindings": [
+    {
+      "parameter": "prompt",
+      "path": "5.text",
+      "value": "一只趴在窗台上的橘猫，午后阳光，胶片摄影"
+    },
+    {
+      "parameter": "seed",
+      "path": "8.seed",
+      "value": 12345
+    },
+    {
+      "parameter": "width",
+      "path": "7.width",
+      "value": 1024
+    },
+    {
+      "parameter": "height",
+      "path": "7.height",
+      "value": 1024
+    },
+    {
+      "parameter": "model:unet",
+      "path": "1.unet_name",
+      "value": "z_image_turbo_int8_convrot.safetensors"
+    },
+    {
+      "parameter": "model:clip",
+      "path": "2.clip_name",
+      "value": "qwen_3_4b_fp8_mixed.safetensors"
+    },
+    {
+      "parameter": "model:vae",
+      "path": "3.vae_name",
+      "value": "ae.safetensors"
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "missingClasses": []
+  },
+  "gate": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "png_header",
+        "ok": true,
+        "detail": "1024x1024"
+      },
+      {
+        "name": "file_size",
+        "ok": true,
+        "detail": "1184326 bytes"
+      },
+      {
+        "name": "width_match",
+        "ok": true,
+        "detail": "1024 vs 1024"
+      },
+      {
+        "name": "height_match",
+        "ok": true,
+        "detail": "1024 vs 1024"
+      }
+    ],
+    "info": {
+      "ok": true,
+      "width": 1024,
+      "height": 1024,
+      "bitDepth": 8,
+      "colorType": 2,
+      "alpha": false,
+      "bytes": 1184326
+    },
+    "size": 1184326
+  },
+  "durationMs": 9951,
+  "server": {
+    "baseUrl": "http://127.0.0.1:8188",
+    "startedByUs": false
+  }
+}

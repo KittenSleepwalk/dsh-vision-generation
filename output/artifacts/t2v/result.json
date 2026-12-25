@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "state": "ready",
+  "path": "D:\\AIProgram\\插件\\dsh-vision-generation（dsh-image-generation强化版）/output/test-t2v.mp4",
+  "files": [
+    "D:\\AIProgram\\插件\\dsh-vision-generation（dsh-image-generation强化版）/output/test-t2v.mp4",
+    "D:\\AIProgram\\插件\\dsh-vision-generation（dsh-image-generation强化版）/output/test-t2v.mp4.json"
+  ],
+  "text": "已生成 视频（t2v / 5s / seed 20261223）\n视频：D:\\AIProgram\\插件\\dsh-vision-generation（dsh-image-generation强化版）/output/test-t2v.mp4\n[点击播放视频](file:///D%3A/AIProgram/%E6%8F%92%E4%BB%B6/dsh-vision-generation%EF%BC%88dsh-image-generation%E5%BC%BA%E5%8C%96%E7%89%88%EF%BC%89/output/test-t2v.mp4)\n用时 56.1s（排队 0.0s + 采样 56.1s）\n校验警告：节点 13 (SaveVideo) 的输入 format.codec 不在 object_info 里（可能仅用于前端或版本差异）\n复现：generate_video({ prompt: \"For the target video, at 0.00 seconds into the target video,\", seed: 20261223, duration: 5 })",
+  "seed": 20261223,
+  "prompt_id": "0b8564eb-381a-49d2-b7c4-25b27dd900fc",
+  "duration_ms": 56083,
+  "sidecar": "D:\\AIProgram\\插件\\dsh-vision-generation（dsh-image-generation强化版）/output/test-t2v.mp4.json",
+  "workflow": {
+    "id": "wf-minimax-h3-t2v",
+    "name": "MiniMax H3 文生视频",
+    "task": "t2v",
+    "kind": "t2v",
+    "tags": [
+      "文生视频",
+      "LoRA",
+      "音频"
+    ]
+  },
+  "engine": {
+    "id": "comfyui-local",
+    "name": "ComfyUI（本地）",
+    "adapter": "comfyui"
+  },
+  "model": {
+    "id": "minimax-h3-fl2va-int8",
+    "name": "MiniMax H3 FL2VA INT8（视频 + 音频）",
+    "family": "film"
+  }
+}

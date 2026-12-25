@@ -1,0 +1,89 @@
+{
+  "name": "@kittensleepwalk/dsh-vision-generation",
+  "version": "0.4.1",
+  "description": "DSH 视觉生成插件：引擎无关的图/视频生成框架层（默认 ComfyUI）。注册表记录引擎/模型/工作流并带中文能力标签；支持文生图、图生图、文生视频、图生视频、首尾帧、参考生视频、续写、二采、放大与补帧；内置多指标提示词强化与导演模式。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "docs",
+    "assets",
+    "icon.svg",
+    "cordis.patch.yml",
+    "install.ps1",
+    "install.cmd",
+    "uninstall.ps1",
+    "start-server.cmd",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "resources"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "comfyui",
+    "z-image",
+    "z-image-turbo",
+    "qwen-image",
+    "qwen-image-2.1",
+    "model-manager",
+    "图片生成",
+    "文生图",
+    "text2img",
+    "image2img",
+    "text2video",
+    "image2video",
+    "video-generation",
+    "文生视频",
+    "图生视频",
+    "提示词强化"
+  ],
+  "meta": {
+    "title": "视觉生成（KS · 图/视频多能力）",
+    "description": "一句话出图/出片：工作流带能力标签，提示词按运镜/站位/物品方向等多指标强化，支持导演模式与项目台账。"
+  },
+  "icon": "./icon.svg",
+  "author": "kittensleepwalk",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KittenSleepwalk/dsh-vision-generation.git"
+  },
+  "homepage": "https://github.com/KittenSleepwalk/dsh-vision-generation#readme",
+  "bugs": {
+    "url": "https://github.com/KittenSleepwalk/dsh-vision-generation/issues"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "test": "node scripts/test-plugin-contract.mjs && node scripts/test-workflow.mjs && node scripts/test-vision-flow.mjs && node scripts/test-capabilities.mjs && node scripts/test-vram-release.mjs",
+    "test:contract": "node scripts/test-plugin-contract.mjs",
+    "test:workflow": "node scripts/test-workflow.mjs",
+    "test:vision": "node scripts/test-vision-flow.mjs",
+    "test:capabilities": "node scripts/test-capabilities.mjs"
+  }
+}

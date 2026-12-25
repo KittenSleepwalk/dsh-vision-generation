@@ -1,0 +1,52 @@
+{
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "0b8564eb-381a-49d2-b7c4-25b27dd900fc",
+          "timestamp": 1798036563538
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "0b8564eb-381a-49d2-b7c4-25b27dd900fc",
+          "timestamp": 1798036563543
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "0b8564eb-381a-49d2-b7c4-25b27dd900fc",
+          "timestamp": 1798036619242
+        }
+      ]
+    ]
+  },
+  "outputs": {
+    "13": {
+      "images": [
+        {
+          "filename": "dsh-h3_00001_.mp4",
+          "subfolder": "video",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 864,
+            "height": 480,
+            "duration": 5.166666666666667,
+            "fps": 24,
+            "frame_count": 124
+          }
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  }
+}
